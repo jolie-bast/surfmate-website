@@ -92,6 +92,8 @@ const els = {
   startTime: document.getElementById("start-time"),
   endTime: document.getElementById("end-time"),
   eventTypes: document.getElementById("event-types"),
+  audienceGenders: document.getElementById("event-audience-genders"),
+  audienceLanguages: document.getElementById("event-audience-languages"),
   description: document.getElementById("event-description"),
   descriptionCount: document.getElementById("description-count"),
   note: document.getElementById("submitter-note"),
@@ -670,6 +672,10 @@ function renderWizardReview() {
     <div class="wizard-review-row">
       <span class="wizard-review-label">Type</span>
       <span class="wizard-review-value">${escapeHtml(types || "—")}</span>
+    </div>
+    <div class="wizard-review-row">
+      <span class="wizard-review-label">For</span>
+      <span class="wizard-review-value">${escapeHtml(formatSelectedAudience() || "Everyone")}</span>
     </div>
     <div class="wizard-review-row">
       <span class="wizard-review-label">Email</span>
@@ -1539,6 +1545,81 @@ function renderEventTypeChips() {
   }).join("");
 }
 
+/**
+ * Who the event is for, as stored on events.audience_genders. "Women only" includes
+ * non-binary people, the same as in the admin. Everyone = nothing sent.
+ */
+const AUDIENCE_GENDER_CHOICES = [
+  { value: "everyone", label: "Everyone", genders: null },
+  { value: "women", label: "Women only", genders: ["female", "non_binary"] },
+  { value: "men", label: "Men only", genders: ["male"] },
+];
+
+/** ISO 639-1 codes, the same list the admin offers. */
+const AUDIENCE_LANGUAGE_CHOICES = [
+  { code: "en", label: "English" },
+  { code: "de", label: "German" },
+  { code: "pt", label: "Portuguese" },
+  { code: "es", label: "Spanish" },
+  { code: "fr", label: "French" },
+  { code: "it", label: "Italian" },
+  { code: "nl", label: "Dutch" },
+  { code: "da", label: "Danish" },
+  { code: "sv", label: "Swedish" },
+  { code: "no", label: "Norwegian" },
+  { code: "pl", label: "Polish" },
+];
+
+function getSelectedAudienceGenderChoice() {
+  const value = els.audienceGenders?.querySelector('input[type="radio"]:checked')?.value;
+  return AUDIENCE_GENDER_CHOICES.find((choice) => choice.value === value) ?? AUDIENCE_GENDER_CHOICES[0];
+}
+
+function getSelectedAudienceLanguages() {
+  return Array.from(
+    els.audienceLanguages?.querySelectorAll('input[type="checkbox"]:checked') ?? [],
+  ).map((input) => input.value);
+}
+
+/** "Women only · In German", or null when the event is for everyone. */
+function formatSelectedAudience() {
+  const parts = [];
+  const choice = getSelectedAudienceGenderChoice();
+  if (choice.genders) parts.push(choice.label);
+  const languages = getSelectedAudienceLanguages().map(
+    (code) => AUDIENCE_LANGUAGE_CHOICES.find((language) => language.code === code)?.label ?? code,
+  );
+  if (languages.length > 0) parts.push(`In ${languages.join(" / ")}`);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+function renderAudienceChips() {
+  if (els.audienceGenders) {
+    els.audienceGenders.innerHTML = AUDIENCE_GENDER_CHOICES.map((choice) => {
+      const id = `event-audience-gender-${choice.value}`;
+      const checked = choice.genders == null ? " checked" : "";
+      return `
+      <label class="event-type-chip" for="${id}">
+        <input type="radio" id="${id}" name="audienceGender" value="${choice.value}"${checked} />
+        <span>${choice.label}</span>
+      </label>
+    `;
+    }).join("");
+  }
+
+  if (els.audienceLanguages) {
+    els.audienceLanguages.innerHTML = AUDIENCE_LANGUAGE_CHOICES.map((language) => {
+      const id = `event-audience-language-${language.code}`;
+      return `
+      <label class="event-type-chip" for="${id}">
+        <input type="checkbox" id="${id}" name="audienceLanguages" value="${language.code}" />
+        <span>${language.label}</span>
+      </label>
+    `;
+    }).join("");
+  }
+}
+
 function updateDatetimeVisibility() {
   const withTime = getScheduleType() === "exact_datetime";
 
@@ -1795,6 +1876,9 @@ async function handleFinalSubmit() {
 
   if (submitInFlight) return;
   submitInFlight = true;
+
+  const audienceGenders = getSelectedAudienceGenderChoice().genders;
+  const audienceLanguages = getSelectedAudienceLanguages();
   els.submitBtn?.setAttribute("aria-busy", "true");
   if (els.submitBtn) els.submitBtn.textContent = "Submitting…";
 
@@ -1822,6 +1906,8 @@ async function handleFinalSubmit() {
       p_submitter_note: input.submitterNote?.trim() || null,
       p_description: input.description?.trim() || null,
       p_timezone: getSelectedTimezone(),
+      p_audience_genders: audienceGenders,
+      p_audience_languages: audienceLanguages.length > 0 ? audienceLanguages : null,
     });
 
     if (result.error) {
@@ -1949,6 +2035,7 @@ function init() {
   refreshWizardElements();
 
   renderEventTypeChips();
+  renderAudienceChips();
   initTimezoneSelect();
   updateDatetimeVisibility();
   bindEvents();

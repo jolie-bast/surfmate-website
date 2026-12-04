@@ -146,6 +146,31 @@ export default function EventSubmitForm() {
               <p className="field-hint section-hint">Pick one or more — tap to toggle.</p>
               <div id="event-types" className="event-type-chips" role="group" aria-label="Event types" />
               <p id="event-types-error" className="field-error" hidden role="alert" />
+
+              <div className="audience-block">
+                <p className="audience-label" id="event-audience-genders-label">
+                  Who is it for?
+                </p>
+                <div
+                  id="event-audience-genders"
+                  className="event-type-chips"
+                  role="radiogroup"
+                  aria-labelledby="event-audience-genders-label"
+                />
+                <p className="audience-label" id="event-audience-languages-label">
+                  Do people need to speak a certain language?
+                </p>
+                <div
+                  id="event-audience-languages"
+                  className="event-type-chips"
+                  role="group"
+                  aria-labelledby="event-audience-languages-label"
+                />
+                <p className="field-hint">
+                  Optional. Leave the languages empty if anyone can join in. With a choice here, the
+                  app shows your event to the people it is meant for.
+                </p>
+              </div>
             </section>
 
             <section className="wizard-step" data-step="4" hidden>
