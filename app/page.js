@@ -7,33 +7,47 @@ import EventRail from "../components/EventRail";
 import JsonLd from "../components/JsonLd";
 import WearLockup from "../components/WearLockup";
 import ProtectedPhoto from "../components/ProtectedPhoto";
+import CountUp from "../components/CountUp";
 import { faqNode, HOME_FAQS, pageMetadata, SITE_DESCRIPTION, SITE_TITLE, softwareApplicationNode, lensmatePath } from "../lib/seo";
 import {
   getWebsiteEvents,
   getWebsiteEventGoingCount,
   getWebsiteLensmates,
   getWebsitePartners,
+  getWebsiteSessionCount,
   getWebsiteSpots,
+  getWebsiteTopEvents,
   getWebsiteUserCount,
 } from "../lib/supabase";
 import { countrySlug, countryName } from "../lib/countries";
 import { isUpcomingOrLive, eventSortStart } from "../lib/events";
 
-async function loadUpcomingEvents() {
-  const events = await getWebsiteEvents();
+// The best-attended past event, followed by the next two upcoming events that
+// at least one Surfmate is going to.
+async function loadHomeEvents() {
+  const [events, [topPast]] = await Promise.all([getWebsiteEvents(), getWebsiteTopEvents(1)]);
   const now = new Date();
   const upcoming = events
     .filter((e) => isUpcomingOrLive(e, now))
     .sort((a, b) => eventSortStart(a) - eventSortStart(b));
 
-  const featured = await Promise.all(
-    upcoming.slice(0, 3).map(async (e) => ({
-      ...e,
-      going: await getWebsiteEventGoingCount(e.id),
-    })),
-  );
+  const withGoing = [];
+  for (let i = 0; i < upcoming.length && withGoing.length < 2; i += 8) {
+    const batch = await Promise.all(
+      upcoming.slice(i, i + 8).map(async (e) => ({
+        ...e,
+        going: await getWebsiteEventGoingCount(e.id),
+      })),
+    );
+    withGoing.push(...batch.filter((e) => e.going > 0));
+  }
 
-  return { featured, total: upcoming.length };
+  const featured = [
+    ...(topPast ? [{ ...topPast, going: topPast.attendee_count, isPast: true }] : []),
+    ...withGoing.slice(0, 2),
+  ];
+
+  return { featured, total: upcoming.length, listed: events.length };
 }
 
 function allPartners(partners) {
@@ -121,15 +135,21 @@ function surferCountLabel(count) {
 }
 
 export default async function HomePage() {
-  const [{ featured: events, total: eventsTotal }, partners, spots, userCount, lensmates] = await Promise.all([
-    loadUpcomingEvents(),
+  const [{ featured: events, total: eventsTotal, listed: eventsListed }, partners, spots, userCount, lensmates, sessionCount] = await Promise.all([
+    loadHomeEvents(),
     getWebsitePartners(),
     getWebsiteSpots(),
     getWebsiteUserCount(),
     getWebsiteLensmates(),
+    getWebsiteSessionCount(),
   ]);
   const partnerLogos = allPartners(partners);
   const surferCount = surferCountLabel(userCount);
+  const stats = [
+    { key: "sessions", value: sessionCount, label: "surf sessions logged" },
+    { key: "surfers", value: userCount, label: "surfers on Surfmate" },
+    { key: "events", value: eventsListed, label: "surf events listed" },
+  ].filter((stat) => stat.value > 0);
 
   return (
     <>
@@ -191,6 +211,23 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* NUMBERS */}
+      {stats.length > 0 && (
+        <section id="numbers" className="sm-stats" aria-label="Surfmate in numbers">
+          <dl className="sm-container sm-stats-grid">
+            {stats.map((stat) => (
+              <div key={stat.key} className={`sm-stat sm-stat-${stat.key}`}>
+                <dt>{stat.label}</dt>
+                <dd><CountUp value={stat.value} className="sm-heavy" /></dd>
+              </div>
+            ))}
+          </dl>
+          <p className="sm-container sm-stats-link">
+            <a href="/sessions/">See yesterday’s sessions →</a>
+          </p>
+        </section>
+      )}
+
       {/* PARTNERS */}
       <section id="partners" style={{ background: "var(--sm-mint)", padding: "96px 0", overflow: "hidden" }}>
         <div className="sm-container" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24 }}>
@@ -224,7 +261,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* UPCOMING EVENTS */}
+      {/* EVENTS */}
       <section id="events" className="sm-events">
         <div className="sm-container sm-events-inner">
           <div className="sm-events-head">

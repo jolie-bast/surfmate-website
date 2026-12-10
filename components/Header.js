@@ -4,6 +4,7 @@ import { useState } from "react";
 import { getSmartAppLink } from "../lib/appLinks";
 
 const NAV_LINKS = [
+  { href: "/sessions/", label: "Sessions" },
   { href: "/spots/", label: "Spots" },
   { href: "/lensmates/", label: "Lensmates" },
   { href: "/events/", label: "Events" },

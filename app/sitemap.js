@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 
 const STATIC_PATHS = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/sessions/", changeFrequency: "daily", priority: 0.8 },
   { path: "/spots/", changeFrequency: "weekly", priority: 0.9 },
   { path: "/events/", changeFrequency: "daily", priority: 0.9 },
   { path: "/events/submit/", changeFrequency: "monthly", priority: 0.5 },
