@@ -7,7 +7,8 @@ import EventRail from "../components/EventRail";
 import JsonLd from "../components/JsonLd";
 import WearLockup from "../components/WearLockup";
 import ProtectedPhoto from "../components/ProtectedPhoto";
-import CountUp from "../components/CountUp";
+import StatsBand from "../components/StatsBand";
+import { SessionsPreview } from "../components/Sessions";
 import { faqNode, HOME_FAQS, pageMetadata, SITE_DESCRIPTION, SITE_TITLE, softwareApplicationNode, lensmatePath } from "../lib/seo";
 import {
   getWebsiteEvents,
@@ -212,21 +213,10 @@ export default async function HomePage() {
       </section>
 
       {/* NUMBERS */}
-      {stats.length > 0 && (
-        <section id="numbers" className="sm-stats" aria-label="Surfmate in numbers">
-          <dl className="sm-container sm-stats-grid">
-            {stats.map((stat) => (
-              <div key={stat.key} className={`sm-stat sm-stat-${stat.key}`}>
-                <dt>{stat.label}</dt>
-                <dd><CountUp value={stat.value} className="sm-heavy" /></dd>
-              </div>
-            ))}
-          </dl>
-          <p className="sm-container sm-stats-link">
-            <a href="/sessions/">See yesterday’s sessions →</a>
-          </p>
-        </section>
-      )}
+      {stats.length > 0 && <StatsBand stats={stats} />}
+
+      {/* SESSIONS PREVIEW */}
+      <SessionsPreview />
 
       {/* PARTNERS */}
       <section id="partners" style={{ background: "var(--sm-mint)", padding: "96px 0", overflow: "hidden" }}>
