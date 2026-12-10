@@ -43,7 +43,7 @@ export default function EventRail({ count, children }) {
         {children}
       </div>
       {count > 1 && (
-        <div className="sm-events-dots" role="tablist" aria-label="Upcoming events">
+        <div className="sm-events-dots" role="tablist" aria-label="Events">
           {Array.from({ length: count }, (_, index) => (
             <button
               key={index}

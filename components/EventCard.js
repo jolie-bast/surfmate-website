@@ -18,11 +18,13 @@ export default function EventCard({ event }) {
       </a>
       <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
         <a href={eventPath(event)} style={{ color: "inherit", textDecoration: "none", display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--sm-muted)" }}>{eventDateLabel(event)}</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--sm-muted)" }}>{eventDateLabel(event)}
+            {event.isPast ? ` ${new Date(event.starts_at || Date.UTC(event.event_year, 0)).getUTCFullYear()} · Our biggest so far` : ""}
+          </span>
           <strong style={{ fontSize: 20, fontWeight: 600, lineHeight: 1.25 }}>{event.title}</strong>
           <span style={{ fontSize: 15, color: "var(--sm-muted)" }}>
             {event.location_name}
-            {event.country_code ? `, ${countryName(event.country_code)}` : ""}
+            {event.country_code && !event.location_name?.endsWith(countryName(event.country_code)) ? `, ${countryName(event.country_code)}` : ""}
           </span>
         </a>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: "auto" }}>
@@ -31,11 +33,11 @@ export default function EventCard({ event }) {
             <span style={{ width: 28, height: 28, borderRadius: "50%", background: "var(--sm-blue-light)", border: "2px solid #fff", marginLeft: -8 }} />
           </div>
           <span style={{ fontSize: 14 }}>
-            <strong style={{ fontWeight: 600 }}>{event.going}</strong> Surfmates going
+            <strong style={{ fontWeight: 600 }}>{event.going}</strong> Surfmate{event.going === 1 ? "" : "s"} {event.isPast ? "went" : "going"}
           </span>
         </div>
-        <a href="/#download" className="sm-btn sm-btn-dark" style={{ textAlign: "center", justifyContent: "center" }}>
-          I’m going – open in app
+        <a href={event.isPast ? eventPath(event) : "/#download"} className="sm-btn sm-btn-dark" style={{ textAlign: "center", justifyContent: "center" }}>
+          {event.isPast ? "See the event" : "I’m going – open in app"}
         </a>
         {event.website_url && (
           <a href={event.website_url} style={{ fontSize: 14, fontWeight: 600, textAlign: "center" }}>
