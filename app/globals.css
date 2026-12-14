@@ -879,3 +879,37 @@ html {
   .sm-session-rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
   .sm-session-rail .sm-session-card { flex: 0 0 82%; scroll-snap-align: start; }
 }
+
+/* Partner strip: auto-scrolls but can be moved by hand (drag, swipe, trackpad) */
+.sm-drag-marquee {
+  overflow-x: auto;
+  margin-top: 40px;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.sm-drag-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.sm-drag-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.sm-drag-marquee.is-dragging a {
+  pointer-events: none;
+}
+
+.sm-drag-marquee-move {
+  display: flex;
+  width: max-content;
+}
+
+.sm-drag-marquee img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

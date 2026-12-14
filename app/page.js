@@ -7,6 +7,7 @@ import JsonLd from "../components/JsonLd";
 import WearLockup from "../components/WearLockup";
 import ProtectedPhoto from "../components/ProtectedPhoto";
 import StatsBand from "../components/StatsBand";
+import DragMarquee from "../components/DragMarquee";
 import { SessionsPreview } from "../components/Sessions";
 import { faqNode, HOME_FAQS, pageMetadata, SITE_DESCRIPTION, SITE_TITLE, softwareApplicationNode, lensmatePath } from "../lib/seo";
 import {
@@ -210,12 +211,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* NUMBERS */}
-      {stats.length > 0 && <StatsBand stats={stats} />}
-
-      {/* SESSIONS PREVIEW */}
-      <SessionsPreview />
-
       {/* PARTNERS */}
       <section id="partners" style={{ background: "var(--sm-mint)", padding: "96px 0", overflow: "hidden" }}>
         <div className="sm-container" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24 }}>
@@ -228,8 +223,7 @@ export default async function HomePage() {
         {partnerLogos.length === 0 ? (
           <p className="sm-container" style={{ marginTop: 40, fontSize: 16, color: "var(--sm-ink)" }}>Partner logos coming soon.</p>
         ) : (
-            <div className="sm-partner-marquee" aria-label="Surfmate partners">
-              <div className="sm-partner-marquee-move">
+            <DragMarquee label="Surfmate partners">
                 <ul className="sm-partner-marquee-track">
                   {partnerLogos.map((partner) => (
                     <li key={partner.id}>
@@ -244,10 +238,15 @@ export default async function HomePage() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
+            </DragMarquee>
         )}
       </section>
+
+      {/* NUMBERS */}
+      {stats.length > 0 && <StatsBand stats={stats} />}
+
+      {/* SESSIONS PREVIEW */}
+      <SessionsPreview />
 
       {/* EVENTS */}
       <section id="events" className="sm-events">
