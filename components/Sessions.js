@@ -50,7 +50,7 @@ function displayableUrl(url) {
 }
 
 // Esri World Imagery around the spot. The coordinates are rounded to about 1 km,
-// so the picture shows the area, with a ring instead of an exact pin.
+// so the picture shows the area, not an exact spot.
 function satelliteUrl(lat, lng) {
   const R = 6378137;
   const x = (lng * Math.PI * R) / 180;
@@ -76,7 +76,6 @@ function SessionCard({ session }) {
         session.spot_longitude != null && (
           <div className="sm-session-satellite" role="img" aria-label={`Satellite view of ${session.spot_name || "the surf spot"}`}>
             <img src={satelliteUrl(Number(session.spot_latitude), Number(session.spot_longitude))} alt="" loading="lazy" />
-            <span className="sm-session-satellite-ring" aria-hidden="true" />
             <small>Imagery: Esri, Maxar, Earthstar Geographics</small>
           </div>
         )
