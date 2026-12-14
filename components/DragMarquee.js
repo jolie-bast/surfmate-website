@@ -66,12 +66,12 @@ export default function DragMarquee({ children, label }) {
       startX = e.clientX;
       startScroll = el.scrollLeft;
       pause();
-      el.classList.add("is-dragging");
     };
     const onPointerMove = (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
       moved = Math.max(moved, Math.abs(dx));
+      if (moved > 5) el.classList.add("is-dragging");
       el.scrollLeft = startScroll - dx;
     };
     const onPointerUp = () => {
