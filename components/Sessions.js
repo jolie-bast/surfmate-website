@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getWebsiteRecentSessions } from "../lib/supabase";
+import { getWebsiteRecentSessions, getWebsiteSpotRecentSessions } from "../lib/supabase";
 import { countryName } from "../lib/countries";
 
 const DAYS_BACK = 7;
@@ -101,6 +101,42 @@ export function SessionsPreview() {
         ))}
       </ul>
     </section>
+  );
+}
+
+// Recent public sessions on a spot page, loaded in the browser so deleted or
+// switched-off sessions disappear at once.
+export function SpotSessions({ slug, spotName }) {
+  const [state, setState] = useState({ status: "loading" });
+
+  useEffect(() => {
+    let current = true;
+    getWebsiteSpotRecentSessions(slug)
+      .then((sessions) => current && setState({ status: "ready", sessions }))
+      .catch((error) => {
+        console.error("getWebsiteSpotRecentSessions failed:", error.message);
+        if (current) setState({ status: "error" });
+      });
+    return () => {
+      current = false;
+    };
+  }, [slug]);
+
+  if (state.status === "loading") return <p role="status">Loading sessions…</p>;
+  if (state.status === "error") return <p role="status">Sessions could not be loaded. Please try again later.</p>;
+  if (state.sessions.length === 0) {
+    return (
+      <div style={{ border: "1px solid var(--sm-border)", borderRadius: 15, padding: 32, fontSize: 16, lineHeight: 1.55, color: "var(--sm-ink)" }}>
+        No public sessions at {spotName} in the last 30 days. Sessions you share in the app with everyone will show up here.
+      </div>
+    );
+  }
+  return (
+    <ul className="sm-session-grid">
+      {state.sessions.map((session) => (
+        <SessionCard key={session.id} session={session} />
+      ))}
+    </ul>
   );
 }
 
