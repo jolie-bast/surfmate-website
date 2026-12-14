@@ -433,8 +433,7 @@ export default async function HomePage() {
               <a href="/lensmates/" style={{ fontSize: 15, fontWeight: 600 }}>See all Lensmates →</a>
             </div>
           </div>
-          <div className="sm-partner-marquee" aria-label="Surfmate Lensmates">
-            <div className="sm-partner-marquee-move sm-lensmate-marquee-move">
+          <DragMarquee label="Surfmate Lensmates">
               <ul className="sm-partner-marquee-track">
                 {lensmates.map((lensmate) => (
                   <li key={lensmate.user_id}>
@@ -449,8 +448,7 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+          </DragMarquee>
         </section>
       )}
 

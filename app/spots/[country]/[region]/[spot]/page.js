@@ -5,12 +5,12 @@ import {
   getWebsiteEvents,
   getWebsiteSpot,
   getWebsiteSpots,
-  getWebsiteSpotSessions,
   getWebsiteSpotSurfedCount,
 } from "../../../../../lib/supabase";
 import { countryName, countrySlug } from "../../../../../lib/countries";
 import { isUpcomingOrLive, eventSortStart, distanceKm } from "../../../../../lib/events";
 import ApproxLocationMap from "../../../../../components/ApproxLocationMap";
+import { SpotSessions } from "../../../../../components/Sessions";
 import JsonLd from "../../../../../components/JsonLd";
 import { breadcrumbNode, countryPath, eventPath, pageMetadata, regionPath, spotPath, spotPlaceNode } from "../../../../../lib/seo";
 
@@ -38,23 +38,13 @@ export async function generateMetadata({ params }) {
   });
 }
 
-function formatSessionDate(dateStr) {
-  if (!dateStr) return "";
-  try {
-    return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(new Date(dateStr));
-  } catch {
-    return dateStr;
-  }
-}
-
 export default async function SpotPage({ params }) {
   const { spot: slug } = await params;
   const spot = await getWebsiteSpot(slug);
   if (!spot) notFound();
 
-  const [surfedCount, sessions, allSpots, events] = await Promise.all([
+  const [surfedCount, allSpots, events] = await Promise.all([
     getWebsiteSpotSurfedCount(slug),
-    getWebsiteSpotSessions(slug),
     getWebsiteSpots(),
     getWebsiteEvents(),
   ]);
@@ -140,47 +130,10 @@ export default async function SpotPage({ params }) {
         <div style={{ flex: "999 1 560px", minWidth: 0, display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
             <h2 className="sm-heavy" style={{ margin: 0, fontSize: 36, lineHeight: 1 }}>Recent sessions</h2>
-            <span style={{ fontSize: 14, color: "var(--sm-muted)" }}>Public sessions only · shown with a delay</span>
+            <span style={{ fontSize: 14, color: "var(--sm-muted)" }}>Public sessions only · last 30 days</span>
           </div>
 
-          {sessions.length === 0 && (
-            <div style={{ border: "1px solid var(--sm-border)", borderRadius: 15, padding: 32, fontSize: 16, lineHeight: 1.55, color: "var(--sm-ink)" }}>
-              No public sessions here yet. Sessions shared from the app with "Show on website" turned on will appear
-              here, with a short delay.
-            </div>
-          )}
-
-          {sessions.map((s) => (
-            <article key={s.id} style={{ border: "1px solid var(--sm-border)", borderRadius: 15, padding: 22, display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                {s.surfer_avatar_url ? (
-                  <img src={s.surfer_avatar_url} alt="" style={{ width: 44, height: 44, borderRadius: "50%", objectFit: "cover" }} />
-                ) : (
-                  <span style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--sm-blue-light)" }} />
-                )}
-                <span style={{ fontSize: 15, lineHeight: 1.35 }}>
-                  <strong style={{ fontWeight: 600, display: "block" }}>{s.surfer_display_name || "A Surfmate"}</strong>
-                  <span style={{ color: "var(--sm-muted)" }}>{formatSessionDate(s.session_date)}{s.session_time_label ? ` · ${s.session_time_label}` : ""}</span>
-                </span>
-              </div>
-              {s.media_urls && s.media_urls.length > 0 && (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-                  {s.media_urls.slice(0, 2).map((url) => (
-                    <img key={url} src={url} alt="" style={{ borderRadius: 12, aspectRatio: "4 / 3", objectFit: "cover", width: "100%" }} />
-                  ))}
-                </div>
-              )}
-              {s.notes && <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55 }}>{s.notes}</p>}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, fontSize: 13, fontWeight: 500 }}>
-                {(s.highlights || []).map((h) => (
-                  <span key={h} className="sm-pill">{h}</span>
-                ))}
-                {(s.emotions || []).map((e) => (
-                  <span key={e} className="sm-pill">{e}</span>
-                ))}
-              </div>
-            </article>
-          ))}
+          <SpotSessions slug={slug} spotName={spot.name} />
 
           <a href="https://apps.apple.com/app/id6760191082" className="sm-btn sm-btn-outline" style={{ alignSelf: "flex-start" }}>
             See all sessions in the app
