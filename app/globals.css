@@ -864,6 +864,10 @@ html {
 .sm-session-grid { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: 16px; }
 .sm-session-card { break-inside: avoid; margin-bottom: 16px; border: 1px solid var(--sm-border); border-radius: 15px; overflow: hidden; background: #fff; }
 .sm-session-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.sm-session-satellite { position: relative; aspect-ratio: 4 / 5; background: var(--sm-blue-light); overflow: hidden; }
+.sm-session-satellite img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sm-session-satellite-ring { position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 50%; background: rgba(115, 201, 235, 0.3); box-shadow: 0 0 0 1px rgba(26, 26, 26, 0.35); }
+.sm-session-satellite small { position: absolute; left: 8px; bottom: 6px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
 .sm-session-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .sm-session-body p { margin: 0; font-size: 15px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
 .sm-session-surfer { display: flex; align-items: center; gap: 10px; }
