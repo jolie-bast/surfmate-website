@@ -131,7 +131,8 @@
               photo, for up to seven days (section 3.17). You can switch
               both off in the App’s privacy settings. From App version
               <strong>1.3.1</strong>, the App also measures how well our ads work using the
-              Facebook SDK from Meta, based on your consent (section 3.18). We process personal
+              Facebook SDK from Meta, based on your consent (section 3.18). If you announce a <strong>surf trip</strong>, we process the trip details and match
+              you with other surfers travelling to a similar place at a similar time (section 3.19). We process personal
               data only where necessary to provide the App and the features you
               use, to comply with legal obligations, or where you have given
               consent.
@@ -302,7 +303,7 @@
               services can be delivered. If you enable location permission,
               location-related data may also be processed to centre maps or
               support location-based map functions. For details on how Mapbox
-              processes data, see Mapbox’s privacy policy (section 5).
+              processes data, see Mapbox’s privacy policy (section 5). For the map position of a surf trip destination, see section 3.19.
             </p>
 
             <h3>3.6 Device and technical data</h3>
@@ -773,6 +774,111 @@
               according to its own privacy policy.
             </p>
 
+            <h3>3.19 Surf Trips: announcing trips and being matched with other surfers</h3>
+            <p>
+              Surf Trips is an optional feature. You only create a trip if you add one in the App (Profile →
+              Surf Trips). Without a trip, none of the processing below takes place.
+            </p>
+
+            <p><strong>What we process when you add a trip:</strong></p>
+            <ul>
+              <li>
+                <strong>Destination</strong> — the place you choose (name, country and map position from the
+                place search), and, if you pick them, up to eight surf spots at that destination.
+              </li>
+              <li>
+                <strong>Dates</strong> — either exact travel dates or a month.
+              </li>
+              <li>
+                <strong>What you are looking for</strong> (optional) — for example surf buddies, spot tips, a
+                photographer, a surf coach, or meetups and events.
+              </li>
+              <li>
+                <strong>A short note</strong> (optional, up to 250 characters) that you write yourself.
+              </li>
+              <li>
+                <strong>Your settings for the trip</strong> — who may see it (everyone, mates only, or women
+                only) and whether matching is on.
+              </li>
+              <li>
+                <strong>Trip status</strong> — planned, active, delayed, cancelled or ended, and the time you
+                confirmed that you have arrived.
+              </li>
+              <li>
+                <strong>Your surf level and gender</strong>, which already are part of your profile. We use them
+                only to apply the matching and visibility rules described below.
+              </li>
+            </ul>
+
+            <p><strong>Matching with other surfers:</strong></p>
+            <p>
+              If matching is on, our server compares your trip with the trips of other members. A match exists
+              when the destinations are within about 30 km of each other, the dates overlap, and the visibility
+              setting and surf level of both sides allow it. People you have blocked, or who have blocked you,
+              are never matched. Matching is done on our server; no automated decision with legal effect or
+              similar significant effect on you is made.
+            </p>
+
+            <p><strong>Who can see what:</strong></p>
+            <ul>
+              <li>
+                <strong>Your trip</strong> (destination name, country, dates, status, what you are looking for,
+                note, spots) can be seen on your profile by the members your visibility setting allows. With
+                “mates”, these are the members you follow. With “women only”, male members do not see it.
+              </li>
+              <li>
+                <strong>Matches</strong> — a member whose trip matches yours sees that you are travelling to a
+                similar place at a similar time, and the overlap of your dates. The same applies to you.
+              </li>
+              <li>
+                <strong>Spot pages</strong> — a trip to a surf spot you chose can be listed as an upcoming trip
+                on that spot to members who may see it.
+              </li>
+              <li>
+                <strong>Travel badge</strong> — after you confirm “Yes, I’m here”, a small airplane badge
+                appears on your profile picture on the map and on your profile until the trip ends. It is
+                shown only while your location is saved in your profile (see section 3.5 and your location
+                settings).
+              </li>
+              <li>
+                The <strong>exact map position</strong> of your trip destination is not sent to other members.
+                They see the place name, not coordinates.
+              </li>
+            </ul>
+
+            <p><strong>Notifications:</strong></p>
+            <p>
+              We send push notifications about new matches (at most one per day, further matches are bundled),
+              at the start of your trip, and as a reminder to confirm that you have arrived. You can control
+              push notifications in the App and in your device settings.
+            </p>
+
+            <p>
+              <strong>Purpose:</strong> helping surfers who travel to the same place find each other and meet
+              while travelling.
+            </p>
+            <p>
+              <strong>Legal basis:</strong> your consent (Art. 6(1)(a) GDPR), which you give by creating a trip.
+              Where we use data that is already part of your profile (surf level, gender) only to apply the
+              rules of the feature, the basis is our legitimate interest in running the feature as described
+              (Art. 6(1)(f) GDPR).
+            </p>
+            <p>
+              <strong>Withdrawing consent:</strong> you can edit a trip, switch matching off, change who can
+              see it, or delete it at any time in the App. In the check-in you can also choose “Trip
+              cancelled”, after which the trip disappears from other members’ lists and all matches are
+              removed. Withdrawal does not affect processing before it.
+            </p>
+            <p>
+              <strong>Retention:</strong> a trip is kept until you delete it or delete your account (see Data
+              Deletion page). When a trip ends or is cancelled, its matches are removed and it is no longer
+              shown to other members.
+            </p>
+            <p>
+              <strong>Processors:</strong> Supabase (hosting and database), Mapbox (map display) and Google (place
+              search; it receives your search text), and Apple / Google / Expo.
+            </p>
+
             <h2>4. Purposes and legal bases</h2>
             <p>
               We process personal data under the EU General Data Protection
@@ -810,7 +916,7 @@
                 <strong>phone number</strong> for contact-based discovery;
                 <strong>Surfmate newsletter emails</strong> (section 3.13), where
                 consent applies; <strong>ad measurement with the Facebook SDK</strong>
-                from App version 1.3.1 (section 3.18)). Device-level permissions can be managed in your
+                from App version 1.3.1 (section 3.18); <strong>Surf Trips</strong> (section 3.19)). Device-level permissions can be managed in your
                 device settings. You can withdraw consent at any time with future
                 effect.
               </li>
@@ -1038,6 +1144,11 @@
               Instagram/Meta, not by Surfmate; deleting the underlying session or your account
               in the App does not automatically remove a highlight already posted, though you
               may contact us to request its removal where feasible. On our website, a session is listed for up to seven days.
+            </p>
+            <p>
+              <strong>Surf Trips (section 3.19):</strong> A trip is kept until you delete it or delete
+              your account. When a trip ends or is cancelled, its matches are removed and it is no
+              longer shown to other members.
             </p>
             <p>
               You can contact us at any time for more detail on deletion
