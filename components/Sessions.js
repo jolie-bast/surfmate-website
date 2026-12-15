@@ -49,37 +49,16 @@ function displayableUrl(url) {
   return `${url.split("?")[0].replace("/object/public/", "/render/image/public/")}?width=1080&resize=contain&quality=80`;
 }
 
-// Esri World Imagery around the spot. The coordinates are rounded to about 1 km,
-// so the picture shows the area, not an exact spot.
-function satelliteUrl(lat, lng) {
-  const R = 6378137;
-  const x = (lng * Math.PI * R) / 180;
-  const y = R * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-  const halfW = 1600;
-  const halfH = (halfW * 5) / 4;
-  const bbox = [x - halfW, y - halfH, x + halfW, y + halfH].map(Math.round).join(",");
-  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=3857&imageSR=3857&size=640,800&format=jpg&f=image`;
-}
-
 function SessionCard({ session }) {
   const name = session.display_name || session.username || "A Surfmate";
-  const place = [session.spot_name, session.country_code ? countryName(session.country_code) : null]
-    .filter(Boolean)
-    .join(", ");
+  // Only the country is shown, never the exact spot.
+  const place = session.country_code ? countryName(session.country_code) : null;
 
   return (
     <li className="sm-session-card">
       {session.photo_url ? (
         <img className="sm-session-photo" src={displayableUrl(session.photo_url)} alt={`Surf session by ${name}`} loading="lazy" />
-      ) : (
-        session.spot_latitude != null &&
-        session.spot_longitude != null && (
-          <div className="sm-session-satellite" role="img" aria-label={`Satellite view of ${session.spot_name || "the surf spot"}`}>
-            <img src={satelliteUrl(Number(session.spot_latitude), Number(session.spot_longitude))} alt="" loading="lazy" />
-            <small>Imagery: Esri, Maxar, Earthstar Geographics</small>
-          </div>
-        )
-      )}
+      ) : null}
       <div className="sm-session-body">
         <div className="sm-session-surfer">
           {session.avatar_url ? (
