@@ -7,6 +7,7 @@ import JsonLd from "../components/JsonLd";
 import WearLockup from "../components/WearLockup";
 import ProtectedPhoto from "../components/ProtectedPhoto";
 import StatsBand from "../components/StatsBand";
+import TeamSection, { FALLBACK_TEAM } from "../components/TeamSection";
 import DragMarquee from "../components/DragMarquee";
 import { SessionsPreview } from "../components/Sessions";
 import { faqNode, HOME_FAQS, pageMetadata, SITE_DESCRIPTION, SITE_TITLE, softwareApplicationNode, lensmatePath } from "../lib/seo";
@@ -17,6 +18,7 @@ import {
   getWebsitePartners,
   getWebsiteSessionCount,
   getWebsiteSpots,
+  getWebsiteTeam,
   getWebsiteTopEvents,
   getWebsiteUserCount,
 } from "../lib/supabase";
@@ -136,14 +138,16 @@ function surferCountLabel(count) {
 }
 
 export default async function HomePage() {
-  const [{ featured: events, total: eventsTotal, listed: eventsListed }, partners, spots, userCount, lensmates, sessionCount] = await Promise.all([
+  const [{ featured: events, total: eventsTotal, listed: eventsListed }, partners, spots, userCount, lensmates, sessionCount, teamRows] = await Promise.all([
     loadHomeEvents(),
     getWebsitePartners(),
     getWebsiteSpots(),
     getWebsiteUserCount(),
     getWebsiteLensmates(),
     getWebsiteSessionCount(),
+    getWebsiteTeam(),
   ]);
+  const team = teamRows.length ? teamRows : FALLBACK_TEAM;
   const partnerLogos = allPartners(partners);
   const surferCount = surferCountLabel(userCount);
   const stats = [
@@ -538,30 +542,7 @@ export default async function HomePage() {
           <p className="sm-eyebrow">Team</p>
           <h2 className="sm-heavy" style={{ margin: 0, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1 }}>Surf nerds behind the platform</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
-          {[
-            { name: "Jolie Bast", role: "Founder · Stoked developer", photo: "/images/team-jolie-bast.webp" },
-            { name: "Marlina", role: "IT Backend", color: "var(--sm-blue-light)" },
-            { name: "Mavie", role: "Social media", color: "var(--sm-mint)" },
-            { name: "Magnus Wolter", role: "Business development", color: "var(--sm-blue-light)" },
-            { name: "Nikolaus Lieberum", role: "Keeps the spots accurate", color: "var(--sm-blue-light)" },
-            { name: "Marlene Volz", role: "Networking & on-site", color: "var(--sm-mint)" },
-            { name: "Marlene Wüsten", role: "Photography & branding", photo: "/images/team-marlene-wuesten.webp" },
-            { name: "Maurizio", role: "Events", color: "var(--sm-mint)" },
-            { name: "Lou", role: "Newsletter", color: "var(--sm-blue-light)" },
-            { name: "Paul Grey", role: "Team rider", color: "var(--sm-mint)" },
-          ].map((member) => (
-            <div key={member.name} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {member.photo ? (
-                <img src={member.photo} alt={member.name} style={{ display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 15 }} />
-              ) : (
-                <div style={{ borderRadius: 15, background: member.color, aspectRatio: "4 / 5" }} />
-              )}
-              <strong style={{ fontSize: 18, fontWeight: 600 }}>{member.name}</strong>
-              <span style={{ fontSize: 15, color: "var(--sm-muted)" }}>{member.role}</span>
-            </div>
-          ))}
-        </div>
+        <TeamSection initialMembers={team} />
       </section>
 
       {/* BLOG */}
