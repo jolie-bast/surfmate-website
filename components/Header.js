@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/lensmates/", label: "Lensmates" },
   { href: "/events/", label: "Events" },
   { href: "/#community", label: "Community" },
+  { href: "/blog/", label: "Blog" },
   { href: "https://shop.surfmate.eu", label: "Wear", external: true },
 ];
 

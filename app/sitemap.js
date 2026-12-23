@@ -1,4 +1,5 @@
-import { getWebsiteSpots } from "../lib/supabase";
+import { getBlogPosts, getWebsiteSpots } from "../lib/supabase";
+import { blogPath } from "../lib/blog";
 import { countrySlug } from "../lib/countries";
 import { absoluteUrl, countryPath, regionPath, spotPath } from "../lib/seo";
 
@@ -9,6 +10,7 @@ const STATIC_PATHS = [
   { path: "/sessions/", changeFrequency: "daily", priority: 0.8 },
   { path: "/spots/", changeFrequency: "weekly", priority: 0.9 },
   { path: "/events/", changeFrequency: "daily", priority: 0.9 },
+  { path: "/blog/", changeFrequency: "weekly", priority: 0.7 },
   { path: "/events/submit/", changeFrequency: "monthly", priority: 0.5 },
   { path: "/partners/", changeFrequency: "monthly", priority: 0.6 },
   { path: "/creators/", changeFrequency: "monthly", priority: 0.6 },
@@ -28,7 +30,7 @@ const STATIC_PATHS = [
 ];
 
 export default async function sitemap() {
-  const spots = await getWebsiteSpots();
+  const [spots, posts] = await Promise.all([getWebsiteSpots(), getBlogPosts()]);
   const countries = new Map();
   const regions = new Map();
 
@@ -43,6 +45,7 @@ export default async function sitemap() {
     ...[...countries.values()].map((path) => ({ path, changeFrequency: "weekly", priority: 0.8 })),
     ...[...regions.values()].map((path) => ({ path, changeFrequency: "weekly", priority: 0.7 })),
     ...spots.map((spot) => ({ path: spotPath(spot), changeFrequency: "weekly", priority: 0.8 })),
+    ...posts.map((post) => ({ path: blogPath(post), changeFrequency: "monthly", priority: 0.6 })),
   ];
 
   return entries.map(({ path, changeFrequency, priority }) => ({
