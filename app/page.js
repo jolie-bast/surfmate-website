@@ -550,11 +550,12 @@ export default async function HomePage() {
       {/* BLOG */}
       <section id="blog" className="sm-container" style={{ padding: "104px 24px", display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24 }}>
-          <h2 className="sm-heavy" style={{ margin: 0, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1 }}>Surfmate Stories</h2>
+          <h2 className="sm-heavy" style={{ margin: 0, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1 }}>Surfmate Blog</h2>
         </div>
         <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: "var(--sm-ink)", maxWidth: 560 }}>
-          Stories from the community, trip reports and spot guides – coming soon.
+          Spot guides, surf news and stories from the team and the community.
         </p>
+        <a href="/blog/" className="sm-btn sm-btn-dark" style={{ alignSelf: "flex-start" }}>Read the blog</a>
       </section>
 
       {/* WEAR TEASER */}
