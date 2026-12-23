@@ -297,40 +297,6 @@ export default async function HomePage() {
               ))}
             </EventRail>
           )}
-          <div className="sm-event-promo">
-            <div className="sm-event-promo-main">
-              <p className="sm-eyebrow">Hosting a surf event?</p>
-              <h3 className="sm-heavy">
-                Add your event.
-                <br />
-                It’s free.
-              </h3>
-              <p>
-                Contest, festival, meetup or beach clean-up? Add it to Surfmate so the {surferCount} surfers on the app can see exactly when and where it’s happening – and see who’s going. :-)
-              </p>
-              <div className="sm-event-promo-tags">
-                {["Contests", "Festivals", "Meetups", "Beach clean-ups"].map((label) => (
-                  <span key={label} className="sm-pill">{label}</span>
-                ))}
-              </div>
-              <a href="/events/submit/" className="sm-btn sm-btn-dark">Add your event – free</a>
-              <p className="sm-event-promo-note">Takes 2 minutes. We check every event before it goes live.</p>
-            </div>
-            <div className="sm-event-promo-featured">
-              <p className="sm-event-promo-kicker">Featured</p>
-              <h3>Want your event to stand out?</h3>
-              <p>Featured events get:</p>
-              <ul className="sm-event-promo-list">
-                <li><span aria-hidden="true">✓</span> Event photo &amp; your logo</li>
-                <li><span aria-hidden="true">✓</span> Description</li>
-                <li><span aria-hidden="true">✓</span> Ticket link</li>
-                <li><span aria-hidden="true">✓</span> Instagram link</li>
-                <li><span aria-hidden="true">✓</span> Shown first to local surfers</li>
-                <li><span aria-hidden="true">✓</span> Push notification to nearby surfers when it goes live</li>
-              </ul>
-              <a href="mailto:jolie@surfmate.eu" className="sm-btn sm-btn-outline">Contact us →</a>
-            </div>
-          </div>
         </div>
       </section>
 
