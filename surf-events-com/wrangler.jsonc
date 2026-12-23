@@ -9,5 +9,7 @@
   "compatibility_date": "2026-11-16",
   "assets": {
     "directory": "./out"
-  }
+  },
+  // Branch / PR builds run `wrangler preview`, which refuses to run without this block.
+  "previews": {}
 }
