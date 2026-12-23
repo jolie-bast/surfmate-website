@@ -916,3 +916,130 @@ html {
   -webkit-user-drag: none;
   user-select: none;
 }
+
+/* Blog overview */
+.sm-blog-head {
+  padding-top: 48px;
+  padding-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+}
+.sm-blog-head h1 {
+  /* The Heavy face leaves empty space above the caps; pull the headline up under the eyebrow. */
+  margin: -4px 0 0;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.95;
+}
+.sm-blog-head .sm-blog-sub {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--sm-ink);
+  max-width: 640px;
+}
+.sm-blog-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.sm-blog-card:hover {
+  color: inherit;
+}
+.sm-blog-card:hover .sm-blog-more,
+.sm-blog-card:focus-visible .sm-blog-more {
+  text-decoration: underline;
+}
+.sm-blog-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--sm-blue-light);
+}
+.sm-blog-meta {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-muted);
+}
+.sm-blog-featured {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+.sm-blog-featured-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.sm-blog-featured h2 {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.sm-blog-teaser {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--sm-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sm-blog-author {
+  margin: 0;
+  font-size: 15px;
+  color: var(--sm-muted);
+}
+.sm-blog-more {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sm-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 32px;
+  margin-top: 72px;
+}
+.sm-blog-grid .sm-blog-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.sm-blog-grid h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+@media (max-width: 960px) {
+  .sm-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .sm-blog-featured {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sm-blog-featured h2 {
+    font-size: 30px;
+  }
+  .sm-blog-grid {
+    grid-template-columns: 1fr;
+    margin-top: 56px;
+  }
+  .sm-blog-head {
+    padding-bottom: 40px;
+  }
+}
