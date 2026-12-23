@@ -1043,3 +1043,76 @@ html {
     padding-bottom: 40px;
   }
 }
+
+/* Home: team grid, 4 / 3 / 2 columns */
+.sm-team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+@media (max-width: 960px) {
+  .sm-team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sm-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+/* Home: blog section. Team above already ends with 104px, so this one has no top padding (about half the old gap). */
+.sm-home-blog {
+  padding: 0 24px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.sm-home-blog-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+.sm-home-blog-head h2 {
+  /* The Heavy face leaves empty space above the caps. */
+  margin: -6px 0 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+}
+.sm-blog-all {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sm-blog-all-foot {
+  display: none;
+}
+.sm-blog-featured-text-first {
+  grid-template-columns: 2fr 3fr;
+}
+.sm-blog-featured-text-first .sm-blog-img {
+  order: 2;
+}
+.sm-blog-featured-text-first .sm-blog-featured-text {
+  order: 1;
+}
+@media (max-width: 760px) {
+  .sm-blog-featured-text-first {
+    grid-template-columns: 1fr;
+  }
+  .sm-blog-featured-text-first .sm-blog-img {
+    order: 0;
+  }
+  .sm-blog-featured-text-first .sm-blog-featured-text {
+    order: 1;
+  }
+  .sm-blog-all-head {
+    display: none;
+  }
+  .sm-blog-all-foot {
+    display: inline-block;
+  }
+}

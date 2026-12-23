@@ -19,6 +19,12 @@ export const FALLBACK_TEAM = [
   { id: "paul", display_name: "Paul Grey", team_role: "Team rider", tile_color: "mint" },
 ];
 
+// "Jolie Bast" -> "JB", "Marlina" -> "M".
+function initials(name) {
+  const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+  return words.slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join("");
+}
+
 // Only photos from the Surfmate storage or this site are shown.
 function safePhoto(url) {
   if (typeof url !== "string" || !url) return null;
@@ -51,7 +57,7 @@ export default function TeamSection({ initialMembers }) {
   }, []);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
+    <div className="sm-team-grid">
       {members.map((member) => {
         const photo = safePhoto(member.photo_url);
         return (
@@ -59,7 +65,13 @@ export default function TeamSection({ initialMembers }) {
             {photo ? (
               <img src={photo} alt={member.display_name} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 15 }} />
             ) : (
-              <div style={{ borderRadius: 15, background: TILE[member.tile_color] || TILE.blue, aspectRatio: "4 / 5" }} />
+              <div
+                aria-hidden="true"
+                className="sm-heavy"
+                style={{ borderRadius: 15, background: TILE[member.tile_color] || TILE.blue, aspectRatio: "4 / 5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "clamp(40px, 6vw, 72px)", color: "var(--sm-black)" }}
+              >
+                {initials(member.display_name)}
+              </div>
             )}
             <strong style={{ fontSize: 18, fontWeight: 600 }}>{member.display_name}</strong>
             {member.team_role ? <span style={{ fontSize: 15, color: "var(--sm-muted)" }}>{member.team_role}</span> : null}

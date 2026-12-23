@@ -9,10 +9,14 @@ import WearLockup from "../components/WearLockup";
 import ProtectedPhoto from "../components/ProtectedPhoto";
 import StatsBand from "../components/StatsBand";
 import TeamSection, { FALLBACK_TEAM } from "../components/TeamSection";
+import { BlogCard, BlogFeatured } from "../components/BlogCard";
+import { blogTeaser } from "../lib/blog";
 import DragMarquee from "../components/DragMarquee";
 import { SessionsPreview } from "../components/Sessions";
 import { faqNode, HOME_FAQS, pageMetadata, SITE_DESCRIPTION, SITE_TITLE, softwareApplicationNode, lensmatePath } from "../lib/seo";
 import {
+  getBlogPost,
+  getBlogPosts,
   getWebsiteEvents,
   getWebsiteEventGoingCount,
   getWebsiteLensmates,
@@ -149,6 +153,16 @@ export default async function HomePage() {
     getWebsiteTeam(),
   ]);
   const team = teamRows.length ? teamRows : FALLBACK_TEAM;
+  // The blog must never break the home page: without posts (or on an error) the section is hidden.
+  let blogPosts = [];
+  let blogFull = null;
+  try {
+    blogPosts = await getBlogPosts();
+    if (blogPosts.length > 0 && blogPosts.length < 3) blogFull = await getBlogPost(blogPosts[0].slug);
+  } catch (error) {
+    console.error("home blog section failed:", error.message);
+    blogPosts = [];
+  }
   const partnerLogos = allPartners(partners);
   const surferCount = surferCountLabel(userCount);
   const stats = [
@@ -539,7 +553,7 @@ export default async function HomePage() {
       </section>
 
       {/* TEAM */}
-      <section id="team" className="sm-container" style={{ padding: "104px 24px", display: "flex", flexDirection: "column", gap: 40 }}>
+      <section id="team" className="sm-container" style={{ padding: "104px 24px 104px", display: "flex", flexDirection: "column", gap: 40 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 640 }}>
           <p className="sm-eyebrow">Team</p>
           <h2 className="sm-heavy" style={{ margin: 0, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1 }}>Surf nerds behind the platform</h2>
@@ -547,16 +561,25 @@ export default async function HomePage() {
         <TeamSection initialMembers={team} />
       </section>
 
-      {/* BLOG */}
-      <section id="blog" className="sm-container" style={{ padding: "104px 24px", display: "flex", flexDirection: "column", gap: 24 }}>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24 }}>
-          <h2 className="sm-heavy" style={{ margin: 0, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1 }}>Surfmate Blog</h2>
-        </div>
-        <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: "var(--sm-ink)", maxWidth: 560 }}>
-          Spot guides, surf news and stories from the team and the community.
-        </p>
-        <a href="/blog/" className="sm-btn sm-btn-dark" style={{ alignSelf: "flex-start" }}>Read the blog</a>
-      </section>
+      {/* BLOG: hidden without a published post; the newest post alone, or the 3 newest from 3 posts on */}
+      {blogPosts.length > 0 && (
+        <section id="blog" className="sm-container sm-home-blog">
+          <div className="sm-home-blog-head">
+            <h2 className="sm-heavy">Stories from the water.</h2>
+            <a href="/blog/" className="sm-blog-all sm-blog-all-head">All stories →</a>
+          </div>
+          {blogPosts.length >= 3 ? (
+            <div className="sm-blog-grid" style={{ marginTop: 0 }}>
+              {blogPosts.slice(0, 3).map((post) => (
+                <BlogCard key={post.id} post={post} />
+              ))}
+            </div>
+          ) : (
+            <BlogFeatured post={blogPosts[0]} teaser={blogTeaser(blogFull ?? blogPosts[0], 160)} textFirst showAuthor={false} lines={2} />
+          )}
+          <a href="/blog/" className="sm-blog-all sm-blog-all-foot">All stories →</a>
+        </section>
+      )}
 
       {/* WEAR TEASER */}
       <section style={{ background: "var(--sm-black)", color: "#fff" }}>
