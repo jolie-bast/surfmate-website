@@ -6,7 +6,9 @@
         "components": [
           { "/": "/c/*", "comment": "Creator referral links" },
           { "/": "/p/*", "comment": "Partner referral links" },
-          { "/": "/g/*", "comment": "Marketing campaign links" }
+          { "/": "/g/*", "comment": "Marketing campaign links" },
+          { "/": "/blog/*", "comment": "Blog posts (newsletter, Instagram)" },
+          { "/": "/spot/*", "comment": "Spot links (newsletter, Instagram, blog)" }
         ]
       }
     ]
