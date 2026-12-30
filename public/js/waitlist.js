@@ -1,7 +1,7 @@
-// Newsletter signup. MailerLite returns JSON; only success:true counts as subscribed.
+// Newsletter signup. The edge function returns JSON; only success:true counts as subscribed.
 (function () {
-  var SUBSCRIBE_URL =
-    "https://assets.mailerlite.com/jsonp/2025965/forms/176152449210385721/subscribe";
+  // Supabase edge function: adds the address to the same MailerLite group the app uses.
+  var SUBSCRIBE_URL = "https://jycbthjasldnqavajrlf.supabase.co/functions/v1/newsletter-subscribe";
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function firstError(data) {
@@ -58,12 +58,11 @@
       var previousLabel = submitButton.textContent;
       submitButton.textContent = "Subscribing...";
 
-      var body = new URLSearchParams();
-      body.set("fields[email]", email);
-      body.set("ml-submit", "1");
-      body.set("anticsrf", "true");
-
-      fetch(SUBSCRIBE_URL, { method: "POST", body: body })
+      fetch(SUBSCRIBE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email }),
+      })
         .then(function (response) {
           return response
             .json()
